@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -12,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PieChart, Pie, Cell } from "recharts";
 import { useApp } from "@/context/AppContext";
 import { expenseCategories, ExpenseCategory } from "@/types";
-import { formatCurrency } from "@/lib/utils";
+import { CategoryIcons } from "@/components/icons";
 
 const chartConfig = {
   amount: {
@@ -35,6 +36,21 @@ const COLORS = [
   "hsl(300, 75%, 55%)",
 ];
 
+const CustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, payload }: any) => {
+  const RADIAN = Math.PI / 180;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+  const Icon = payload.icon;
+
+  return (
+    <foreignObject x={x - 12} y={y - 12} width={24} height={24}>
+      {Icon && <Icon className="w-6 h-6 text-background" />}
+    </foreignObject>
+  );
+};
+
+
 export function SpendingChart() {
   const { transactions } = useApp();
 
@@ -45,25 +61,27 @@ export function SpendingChart() {
     const expenseData = transactions
       .filter((t) => t.type === "expense" && new Date(t.date) >= firstDayOfMonth)
       .reduce((acc, t) => {
-        if (!acc[t.category as ExpenseCategory]) {
-          acc[t.category as ExpenseCategory] = 0;
+        const categoryKey = t.category as ExpenseCategory;
+        if (!acc[categoryKey]) {
+          acc[categoryKey] = 0;
         }
-        acc[t.category as ExpenseCategory] += t.amount;
+        acc[categoryKey] += t.amount;
         return acc;
       }, {} as Record<ExpenseCategory, number>);
 
     return Object.entries(expenseData)
-      .map(([category, amount]) => ({
-        category: expenseCategories[category as ExpenseCategory] || "Other",
+      .map(([category, amount]) => {
+        const categoryKey = category as ExpenseCategory;
+        return {
+        name: categoryKey,
+        category: expenseCategories[categoryKey] || "Other",
         amount,
+        icon: CategoryIcons[categoryKey],
         fill: COLORS[Object.keys(expenseCategories).indexOf(category) % COLORS.length],
-      }))
+      }})
       .sort((a, b) => b.amount - a.amount);
   }, [transactions]);
 
-  const totalSpent = React.useMemo(() => {
-    return chartData.reduce((sum, item) => sum + item.amount, 0);
-  }, [chartData]);
 
   return (
     <Card>
@@ -84,7 +102,9 @@ export function SpendingChart() {
                 dataKey="amount"
                 nameKey="category"
                 innerRadius={60}
-                strokeWidth={5}
+                strokeWidth={2}
+                labelLine={false}
+                label={<CustomLabel />}
               >
                 {chartData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -105,3 +125,4 @@ export function SpendingChart() {
     </Card>
   );
 }
+
