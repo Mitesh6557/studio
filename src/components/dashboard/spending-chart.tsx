@@ -20,9 +20,13 @@ const chartConfig = {
     label: "Amount",
   },
   ...Object.keys(expenseCategories).reduce((acc, key) => {
-    acc[key as ExpenseCategory] = { label: expenseCategories[key as ExpenseCategory] };
+    const categoryKey = key as ExpenseCategory;
+    acc[categoryKey] = { 
+      label: expenseCategories[categoryKey],
+      icon: CategoryIcons[categoryKey]
+    };
     return acc;
-  }, {} as Record<ExpenseCategory, { label: string }>),
+  }, {} as Record<ExpenseCategory, { label: string; icon: React.ComponentType<any> }>),
 };
 
 const COLORS = [
@@ -125,4 +129,3 @@ export function SpendingChart() {
     </Card>
   );
 }
-
