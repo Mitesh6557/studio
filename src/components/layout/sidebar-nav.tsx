@@ -11,8 +11,6 @@ import {
   LayoutDashboard,
   ArrowRightLeft,
   PiggyBank,
-  PieChart,
-  FileDown,
 } from "lucide-react";
 import { FinFlowLogo } from "@/components/icons";
 import { Separator } from "../ui/separator";
@@ -36,7 +34,7 @@ export function SidebarNav() {
       <SidebarMenu className="p-4">
         {menuItems.map((item) => (
           <SidebarMenuItem key={item.href}>
-            <Link href={item.href} legacyBehavior passHref>
+            <Link href={item.href} passHref>
               <SidebarMenuButton
                 isActive={pathname === item.href}
                 tooltip={item.label}
