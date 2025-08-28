@@ -34,7 +34,7 @@ export function SidebarNav() {
       <SidebarMenu className="p-4">
         {menuItems.map((item) => (
           <SidebarMenuItem key={item.href}>
-            <Link href={item.href} legacyBehavior passHref>
+            <Link href={item.href}>
               <SidebarMenuButton
                 as="a"
                 isActive={pathname === item.href}
