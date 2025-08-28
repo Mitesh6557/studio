@@ -1,7 +1,7 @@
 "use client";
 
 import { useApp } from "@/context/AppContext";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { CategoryIcons } from "@/components/icons";
@@ -31,8 +31,11 @@ export function BudgetList() {
               <Progress value={progress} className="mb-2 h-3" />
               <div className="text-sm text-muted-foreground flex justify-between">
                 <span>{formatCurrency(budget.limit)} Budgeted</span>
-                <span className={remaining < 0 ? "text-destructive font-medium" : ""}>
-                    {formatCurrency(remaining)} {remaining >=0 ? 'left' : 'over'}
+                <span className={cn(
+                    "font-medium",
+                    remaining < 0 ? "text-destructive" : "text-success"
+                )}>
+                    {formatCurrency(Math.abs(remaining))} {remaining >=0 ? 'left' : 'over'}
                 </span>
               </div>
             </CardContent>

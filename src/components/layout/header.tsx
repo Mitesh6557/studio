@@ -14,6 +14,7 @@ import { PlusCircle } from "lucide-react";
 import { useState } from "react";
 import { SidebarTrigger } from "../ui/sidebar";
 import { usePathname } from "next/navigation";
+import { ModeToggle } from "../mode-toggle";
 
 const getTitleFromPathname = (pathname: string) => {
     if (pathname === '/') return 'Dashboard';
@@ -32,7 +33,8 @@ export function Header() {
          <SidebarTrigger />
        </div>
        <h1 className="text-xl font-semibold md:text-2xl">{title}</h1>
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-2">
+        <ModeToggle />
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button>
